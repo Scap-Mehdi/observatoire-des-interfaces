@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatoire des interfaces</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header><span class="eyebrow">ENQUÊTE · INTERFACES</span><h1>Observatoire des interfaces</h1><p>Documenter un indice, sans transmettre vos données.</p></header>
+  <main>
+    <button id="capture" class="primary" type="button">Capturer</button>
+    <p id="status" role="status" aria-live="polite">Ouvrez une page HTTP ou HTTPS, puis lancez la capture.</p>
+    <section id="editor" hidden>
+      <p id="source" class="source"></p>
+      <p id="help">Glissez sur l'image pour tracer un cercle ou une ellipse. Un nouveau tracé remplace le précédent.</p>
+      <canvas id="preview" aria-label="Aperçu de la capture annotée" aria-describedby="help"></canvas>
+      <button id="clear" type="button" class="secondary">Effacer le cercle</button>
+      <label for="atlas">Étiquette de l’Atlas</label>
+      <select id="atlas">
+        <option value="">Choisir une étiquette</option>
+        <option>Fausse urgence</option>
+        <option>Présélection et mauvais défauts</option>
+        <option>Aucun piège observé</option>
+      </select>
+      <label for="observation">Observation</label>
+      <textarea id="observation" rows="3" maxlength="2000" placeholder="Décrivez les faits visibles et leur contexte."></textarea>
+      <p class="hint">L’étiquette et l’observation sont inscrites dans le PNG. Vérifiez les données personnelles visibles avant tout partage.</p>
+      <button id="png" type="button" class="primary">Télécharger le PNG</button>
+      <div class="mail">
+        <label for="recipient">Destinataire du courriel</label>
+        <input id="recipient" type="email" maxlength="254" placeholder="contact@exemple.fr" autocomplete="off" spellcheck="false">
+        <button id="eml" type="button" class="secondary">Télécharger le courriel (.eml)</button>
+        <p class="hint">Ouvrez le fichier dans votre messagerie pour vérifier le contenu et décider de l’envoi. Rien n’est envoyé par l’extension.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Capture conservée uniquement tant que cette fenêtre reste ouverte.</footer>
+</body>
+</html>
