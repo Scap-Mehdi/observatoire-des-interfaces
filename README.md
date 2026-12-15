@@ -12,6 +12,9 @@ Extension Manifest V3 pour Chrome et Firefox 126 ou ultérieur. Version 0.2.0.
 
 ## Installation locale
 
+[Télécharger le ZIP de la dernière version](https://github.com/Scap-Mehdi/observatoire-des-interfaces/releases/latest/download/observatoire-des-interfaces.zip) · [Notes de version et empreinte SHA-256](https://github.com/Scap-Mehdi/observatoire-des-interfaces/releases/latest)
+
+
 Téléchargez ou clonez le dépôt et décompressez l'archive si nécessaire. Les fichiers `manifest.json`, `popup.html`, `popup.css`, `popup.js`, `draft.html` et `draft.js` doivent rester dans le même dossier.
 
 ### Chrome
@@ -84,3 +87,7 @@ Test automatisé sous Chromium avec l’extension décompressée, capture simul�
 ## Vérification de la version 0.1.0
 
 La syntaxe JavaScript et le manifeste ont été contrôlés. Un essai automatisé de l'interface dans Chromium, avec une API de capture simulée, a validé le tracé, la légende PNG, les exports, l'identité binaire de la pièce jointe, les refus et la remise à zéro de l'interface. L'installation réelle et la capture native restent à vérifier dans Chrome et Firefox selon la recette ci-dessus. L'ouverture dans un client de messagerie réel reste également à tester.
+
+## Publier une version
+
+Après les tests, augmentez la version au format X.Y.Z dans `manifest.json` sur `main`. GitHub Actions contrôle les fichiers, produit le ZIP et son empreinte, puis crée le tag vX.Y.Z et la publication. Le workflow peut être relancé depuis Actions → Publier l’extension. Une publication existante reste inchangée. Si des fichiers sont ajoutés à l’extension, mettez aussi à jour la liste des fichiers du workflow. La distribution sur les boutiques reste séparée.

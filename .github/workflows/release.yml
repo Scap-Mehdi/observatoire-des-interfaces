@@ -1,0 +1,56 @@
+name: Publier l’extension
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extension-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Vérifier et empaqueter
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' manifest.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e '.manifest_version == 3 and .action.default_popup == "popup.html"' manifest.json
+          files=(manifest.json popup.html popup.css popup.js draft.html draft.js)
+          for file in "${files[@]}"; do
+            test -s "$file" && test ! -L "$file" || exit 1
+          done
+          node --check popup.js
+          node --check draft.js
+          zip -X observatoire-des-interfaces.zip "${files[@]}"
+          unzip -t observatoire-des-interfaces.zip
+          sha256sum observatoire-des-interfaces.zip > SHA256SUMS.txt
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+      - name: Publier une seule fois par version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Version $TAG déjà publiée."
+            exit 0
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" observatoire-des-interfaces.zip SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest --title "Observatoire des interfaces $TAG" \
+            --notes "Téléchargez observatoire-des-interfaces.zip et décompressez-le. [Installation pour Chrome et Firefox](https://darkpattern.placedelinfo.org/extension). L’archive contient l’extension non signée. SHA256SUMS.txt permet de vérifier le téléchargement." --generate-notes
