@@ -1,10 +1,18 @@
 # Observatoire des interfaces
 
-Extension Manifest V3 pour Chrome et Firefox 126 ou ultérieur. Version 0.1.0.
+Extension Manifest V3 pour Chrome et Firefox 126 ou ultérieur. Version 0.2.0.
+
+## Contribuer à l’Observatoire
+
+1. Capturez une page, choisissez une étiquette et notez votre observation. Le cercle reste facultatif.
+2. Cliquez sur **Contribuer à l’Observatoire**. Un onglet local présente le PNG annoté. Fermez cet onglet pour abandonner le brouillon.
+3. Cliquez sur **Ouvrir le formulaire prérempli**. Le [site](https://darkpattern.placedelinfo.org/contribuer) s’ouvre dans un nouvel onglet. La capture, l’adresse sans paramètres, la date UTC, l’étiquette et le texte passent dans le formulaire par messagerie locale du navigateur. Si le transfert est bloqué, téléchargez le PNG depuis le brouillon et importez-le dans le formulaire. Fermez ensuite le brouillon.
+4. Masquez les informations personnelles sur l’image **et dans la légende**. Corriger le texte du formulaire ne change pas la légende déjà dessinée. Vérifiez le chemin de la page, complétez le contexte et indiquez votre degré de certitude.
+5. Choisissez séparément si vous autorisez la publication après modération. Cochez la confirmation et cliquez sur **Transmettre mon observation** pour envoyer. Conservez les codes remis par le site pour le suivi et le retrait.
 
 ## Installation locale
 
-Téléchargez ou clonez le dépôt et décompressez l'archive si nécessaire. Les quatre fichiers `manifest.json`, `popup.html`, `popup.css` et `popup.js` doivent rester dans le même dossier.
+Téléchargez ou clonez le dépôt et décompressez l'archive si nécessaire. Les fichiers `manifest.json`, `popup.html`, `popup.css`, `popup.js`, `draft.html` et `draft.js` doivent rester dans le même dossier.
 
 ### Chrome
 
@@ -55,7 +63,7 @@ PY
 ## Confidentialité et limites
 
 - Une seule permission, `activeTab`. Ni permission globale, ni `tabs`, ni `downloads`, ni script injecté, ni stockage persistant. Le script JavaScript est local et externe au HTML.
-- Aucun serveur, aucune requête réseau de l'extension, aucun envoi de mail. Les téléchargements utilisent des URL Blob et un lien HTML. Les données restent en mémoire durant la vie du popup.
+- L’ouverture du formulaire charge le site par HTTPS. Le contenu du brouillon reste en mémoire dans les onglets et ne figure pas dans l’URL. Seul un identifiant aléatoire temporaire figure dans le fragment. Aucun envoi automatique de capture ou de courriel.
 - L'adresse légendée exclut les identifiants URL, la requête et le fragment. Le chemin et les pixels peuvent néanmoins contenir des informations confidentielles. Vérifiez avant d'exporter ou de transmettre.
 - L'étiquette décrit l'observation de l'utilisateur, pas une qualification juridique automatique. « Aucun piège observé » ne garantit pas l'absence de pièges.
 - Le PNG est un document annoté, pas une preuve d'intégrité certifiée ni une capture horodatée par un tiers.
@@ -69,6 +77,10 @@ PY
 - [MDN : tabs.captureVisibleTab](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/captureVisibleTab)
 - [Chrome : Tabs API](https://developer.chrome.com/docs/extensions/reference/api/tabs)
 
-## Vérification de cette version
+## Vérification du transfert 0.2.0
+
+Test automatisé sous Chromium avec l’extension décompressée, capture simulée et formulaire de test. Vérifications du PNG, du préremplissage, de la suppression des paramètres d’URL, des cases vierges et de l’absence de requête POST. La capture native et le transfert sous Firefox restent à vérifier.
+
+## Vérification de la version 0.1.0
 
 La syntaxe JavaScript et le manifeste ont été contrôlés. Un essai automatisé de l'interface dans Chromium, avec une API de capture simulée, a validé le tracé, la légende PNG, les exports, l'identité binaire de la pièce jointe, les refus et la remise à zéro de l'interface. L'installation réelle et la capture native restent à vérifier dans Chrome et Firefox selon la recette ci-dessus. L'ouverture dans un client de messagerie réel reste également à tester.

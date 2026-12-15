@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Observatoire des interfaces",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Capturez et documentez les indices de conception trompeuse.",
   "permissions": ["activeTab"],
   "action": {

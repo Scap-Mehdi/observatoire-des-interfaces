@@ -90,7 +90,7 @@ function init() {
   $('observation').addEventListener('input', invalidate);
   function setBusy(value) {
     busy = value;
-    for (const id of ['capture', 'clear', 'atlas', 'observation', 'png', 'recipient', 'eml']) $(id).disabled = value;
+    for (const id of ['capture', 'clear', 'atlas', 'observation', 'png', 'recipient', 'eml', 'contribute']) $(id).disabled = value;
   }
   $('capture').addEventListener('click', async () => {
     if (busy) return;
@@ -167,6 +167,36 @@ function init() {
     document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
+  $('contribute').addEventListener('click', async () => {
+    if (busy) return;
+    setBusy(true);
+    let channel, timer;
+    try {
+      const draft = exportPNG();
+      if (draft.base64.length > 12000000) throw Error('Capture trop grande (9 Mo maximum).');
+      const id = crypto.randomUUID();
+      channel = new BroadcastChannel(id);
+      // The background tab must acknowledge the copy before the popup loses focus.
+      const ready = new Promise((resolve, reject) => {
+        timer = setTimeout(() => reject(Error('Délai dépassé. Utilisez l’export PNG.')), 12000);
+        channel.onmessage = ({ data }) => {
+          if (data === 'ready') channel.postMessage(draft);
+          if (data === 'received') resolve();
+        };
+      });
+      const [tab] = await Promise.all([
+        api.tabs.create({ active: false, url: api.runtime.getURL('draft.html#' + id) }),
+        ready
+      ]);
+      await api.tabs.update(tab.id, { active: true });
+    } catch (error) {
+      status(error.message, true);
+    } finally {
+      clearTimeout(timer);
+      channel?.close();
+      setBusy(false);
+    }
+  });
   $('png').addEventListener('click', () => {
     try {
       const { base64 } = exportPNG();
